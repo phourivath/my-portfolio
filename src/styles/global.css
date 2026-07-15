@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens extracted from the live pestphp.com (v4) computed styles.
+  Every component references these instead of hardcoding values, so the
+  palette can be retuned in one place.
+*/
+@theme {
+  --color-bg: #040120;
+  --color-bg-elevated: oklch(21% 0.034 264.665);
+  --color-accent: oklch(65.6% 0.241 354.308);
+  --color-accent-strong: oklch(71.8% 0.202 349.761);
+  --color-secondary: oklch(39.8% 0.195 277.366);
+  --color-pass: oklch(79.2% 0.209 151.711);
+  --color-fail: oklch(63.7% 0.237 25.331);
+  --color-muted: oklch(55.1% 0.027 264.364);
+
+  --font-title: 'Exo', sans-serif;
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  --radius: 0.5rem;
+  --radius-pill: 2rem;
+  --container-width: 80rem;
+
+  --tracking-tight: -0.025em;
+  --tracking-widest: 0.1em;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-white, #fff);
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* CSS-only approximation of pestphp's layered background: an SVG noise
+   overlay (mix-blend-overlay) plus a "beam" glow masked toward the
+   bottom-right. The two repeating gradients below are ported verbatim from
+   pestphp.com's stylesheet — gray (#1f2937 / #838d9b / #d1d5db / #9ca3af)
+   and ocean blue (#0248ac) — instead of an accent-tinted glow. Neither
+   layer requires an external image asset. */
+.bg-image {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 140vh;
+  z-index: -30;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  z-index: -10;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+}
+
+.beam-wrap {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  min-height: 100vh;
+  z-index: -20;
+  opacity: 0.95;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 100%, black 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at 100% 100%, black 30%, transparent 85%);
+}
+
+.beam {
+  position: absolute;
+  inset: -20px;
+  z-index: -20;
+  filter: blur(80px);
+  background-image:
+    repeating-linear-gradient(
+      120deg,
+      #1f2937 0 8%,
+      rgba(131, 141, 155, 0.1) 4%,
+      transparent 1%,
+      rgba(2, 72, 172, 0.6) 5%,
+      #1f2937 12%
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      #d1d5db 0 80%,
+      rgba(209, 213, 219, 0.7) 2%,
+      #9ca3af 3% 4.5%,
+      rgba(209, 213, 219, 0.5) 5%
+    );
+  background-position:
+    50% 80%,
+    5%;
+  background-size: 300%, 200%;
+  will-change: background-position;
+  animation: 100s linear infinite animate-beams;
+}
+
+@keyframes animate-beams {
+  0% {
+    background-position:
+      0 0,
+      100% 100%;
+  }
+  to {
+    background-position:
+      150% 100%,
+      -100% -50%;
+  }
+}

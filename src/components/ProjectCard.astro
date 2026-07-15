@@ -1,0 +1,77 @@
+---
+import type { Project } from '../data/projects'
+
+interface Props {
+  project: Project
+}
+const { project } = Astro.props
+
+const statusStyles: Record<Project['status'], string> = {
+  'in-progress': 'bg-accent/20 text-accent-strong ring-accent/30',
+  archived: 'bg-white/5 text-white/60 ring-white/15',
+  shipped: 'bg-pass/20 text-pass ring-pass/30',
+}
+const statusLabel: Record<Project['status'], string> = {
+  'in-progress': 'in progress',
+  archived: 'archived',
+  shipped: 'shipped',
+}
+---
+
+<article
+  class="flex p-px transition duration-150 hover:-translate-y-0.5">
+  <div
+    class="w-full overflow-hidden rounded-lg bg-white/10 outline outline-1 outline-offset-10 outline-white/10 h-full flex flex-col">
+    {
+      project.image && (
+        <div class="relative h-40 overflow-hidden border-b border-white/10">
+          <img
+            src={project.image}
+            alt={project.title}
+            class="w-full h-full object-cover opacity-80"
+          />
+        </div>
+      )
+    }
+
+    <div class="p-6 lg:p-8 flex flex-col grow">
+      <div class="flex items-center gap-3 mb-3">
+        <span
+          class={`rounded-full px-2.5 py-0.5 text-xs font-mono ring-1 ${statusStyles[project.status]}`}>
+          {statusLabel[project.status]}
+        </span>
+      </div>
+
+      <h3 class="text-lg font-medium tracking-tight text-white">
+        {project.title}
+      </h3>
+      <p class="mt-2 text-sm/6 text-white/60 grow">{project.description}</p>
+
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          project.tech.map((t) => (
+            <li class="rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-white/70 ring-1 ring-white/10">
+              {t}
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        project.links.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+            {project.links.map((l) => (
+              <a
+                href={l.href}
+                target="_blank"
+                class="text-sm font-semibold text-accent-strong hover:text-accent transition"
+              >
+                {l.label} →
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>

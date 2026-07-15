@@ -1,0 +1,25 @@
+---
+import { projects } from '../data/projects'
+import ProjectCard from './ProjectCard.astro'
+---
+
+<section
+  id="projects"
+  class="mx-auto max-w-(--container-width) px-6 lg:px-8 py-14 md:py-24">
+  <p
+    class="text-center text-xs md:text-base uppercase font-thin font-mono tracking-widest text-white/40">
+    Things I've built
+  </p>
+  <h2
+    class="text-center mx-auto mt-2 max-w-2xl text-2xl tracking-tight text-balance font-title sm:text-5xl">
+    Projects
+  </h2>
+
+  <div class="mt-10 sm:mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+
+  <p class="mt-10 text-center text-sm font-mono text-white/40">
+    More on my GitHub.
+  </p>
+</section>

@@ -1,0 +1,110 @@
+---
+import DoubleLine from './DoubleLine.astro'
+
+const links = [
+  { label: 'Tech', href: '#tech' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<header
+  class="relative mx-auto max-w-(--container-width) px-6 lg:px-8 py-8 motion-preset-focus motion-duration-2000">
+  <DoubleLine class="absolute left-1/2 top-8 z-0 -translate-x-1/2 w-screen" />
+
+  <nav
+    aria-label="Global"
+    class="relative mx-auto flex max-w-(--container-width) items-center justify-between py-6">
+    <p
+      class="font-title text-xl text-white">
+      Sin Phourivath
+    </p>
+
+    <div class="flex lg:hidden">
+      <button
+        @click="mobileMenuIsOpen = true"
+        type="button"
+        class="-m-2.5 rounded-md p-2.5 uppercase text-sm text-white/80">
+        Menu
+      </button>
+    </div>
+
+    <div class="hidden lg:flex lg:gap-x-8 items-center">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class="font-semibold text-white text-sm transition hover:text-accent-strong">
+            {l.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://github.com/phourivath"
+        target="_blank"
+        class="inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 hover:ring-white/20">
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <DoubleLine class="absolute left-1/2 bottom-8 z-0 -translate-x-1/2 w-screen" />
+</header>
+
+<!-- Mobile drawer (Alpine, driven by body x-data) -->
+<div
+  x-show="mobileMenuIsOpen"
+  x-cloak
+  x-transition:enter="transition ease-in-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in-out duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  class="lg:hidden fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-xl px-6 py-14 sm:max-w-sm sm:ring-1 sm:ring-white/10">
+  <div class="flex items-center justify-between">
+    <span class="font-title text-xl tracking-tight">Sin Phourivath</span>
+    <button
+      @click="mobileMenuIsOpen = false"
+      type="button"
+      class="-m-2.5 rounded-md p-2.5 text-white/60"
+      aria-label="Close menu">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="size-6">
+        <path
+          d="M6 18 18 6M6 6l12 12"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+  <div class="mt-6 flow-root">
+    <div class="-my-6 divide-y divide-white/10">
+      <div class="space-y-2 py-6">
+        {
+          links.map((l) => (
+            <a
+              href={l.href}
+              @click="mobileMenuIsOpen = false"
+              class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold text-white hover:bg-white/5">
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+      <div class="py-6">
+        <a
+          href="https://github.com/phourivath"
+          target="_blank"
+          @click="mobileMenuIsOpen = false"
+          class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold text-white hover:bg-white/5">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

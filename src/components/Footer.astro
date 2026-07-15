@@ -1,0 +1,40 @@
+---
+import DoubleLine from './DoubleLine.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer
+  id="contact"
+  class="relative mx-auto max-w-(--container-width) px-6 lg:px-8 pt-8 pb-12 mt-8">
+  <DoubleLine class="absolute left-1/2 top-0 z-0 -translate-x-1/2 w-screen" />
+  <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-sm font-mono text-white/50">
+      Design inspired by
+      <a 
+        class="font-semibold text-white/80 transition hover:text-accent-strong"
+        href="https://pestphp.com/"
+        target="_blank" 
+        rel="noopener"> PestPHP
+      </a>.
+    </p>
+    <div class="flex items-center gap-x-6 text-sm">
+      <a
+        href="https://github.com/phourivath"
+        target="_blank"
+        class="font-semibold text-white/80 transition hover:text-accent-strong"
+      >
+        GitHub
+      </a>
+      <a
+        href="mailto:sinphourivath@gmail.com"
+        class="font-semibold text-white/80 transition hover:text-accent-strong"
+      >
+        Email
+      </a>
+    </div>
+  </div>
+  <p class="mt-6 text-center text-xs font-mono text-white/30">
+    © {year} Sin Phourivath. Built with Astro.
+  </p>
+</footer>
